@@ -1014,17 +1014,17 @@ footer a:not(.logo) {
     </a>
 
 </div>
+</div>
 
-        </div>
 <div class="hero-image">
 
     <div class="photo-frame">
 
-        <img src="assets/ayten.jpg%20(2).jpeg"
+        <img src="assets/profile.jpeg.jpeg"
              alt="Ayten Ehab Akl"
              id="profilePhoto">
 
-    </div>            <div class="float-card float-top">
+    </div>    <div class="float-card float-top">
                 <small>SPECIALIZATION</small>
                 <strong>Artificial Intelligence</strong>
             </div>
@@ -3160,7 +3160,7 @@ const clients = [
 
     {
         name: "Zahra Atelier",
-        icon: "ZA",
+        image: "assets/zahra.jpeg.png",
         category: "FASHION & TAILORING",
         description: "A responsive Arabic website for a fashion and tailoring business.",
         url: "https://aytenakl.github.io/zahra-atelier-website/"
@@ -3168,7 +3168,7 @@ const clients = [
 
     {
         name: "Triple A Events",
-        icon: "AAA",
+        image: "assets/triple.jpeg.png",
         category: "EVENT MANAGEMENT",
         description: "A business website showcasing event management services.",
         url: "https://aytenakl.github.io/Triple-A-Events-Website/"
@@ -3176,7 +3176,7 @@ const clients = [
 
     {
         name: "Summit Productions",
-        icon: "SP",
+        image: "assets/summit.jpeg.png",
         category: "PRODUCTION & MEDIA",
         description: "A digital showcase for production services and creative work.",
         url: "https://aytenakl.github.io/Summit-Productions/"
@@ -3184,7 +3184,7 @@ const clients = [
 
     {
         name: "Yaso Beauty Center",
-        icon: "YB",
+        image: "assets/yaso.jpeg.png",
         category: "BEAUTY & WELLNESS",
         description: "An Arabic business website presenting beauty center services.",
         url: "https://aytenakl.github.io/yaso-beauty-center/"
@@ -3192,7 +3192,7 @@ const clients = [
 
     {
         name: "Dr. Omar Clinic",
-        icon: "OC",
+        image: "assets/omar.jpeg.png",
         category: "HEALTHCARE",
         description: "A bilingual clinic website with branch information and booking links.",
         url: "https://aytenakl.github.io/dr-omar-clinic-website1/"
@@ -3200,28 +3200,56 @@ const clients = [
 
 ];
 
+
 document.getElementById("clientsGrid").innerHTML =
     clients.map(client => `
 
-        <article class="project">
+        <article class="project" style="overflow:hidden;">
 
-            <div class="project-cover">
+            <a href="${client.url}"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="
+                   display:block;
+                   width:100%;
+                   aspect-ratio:16/9;
+                   overflow:hidden;
+                   background:#101b2e;
+               ">
 
-                <span class="project-icon">${client.icon}</span>
+                <img src="${client.image}"
+                     alt="${client.name} Website Preview"
+                     loading="lazy"
+                     style="
+                         display:block;
+                         width:100%;
+                         height:100%;
+                         object-fit:cover;
+                         object-position:top center;
+                     ">
 
-                <span class="cover-label">${client.category}</span>
-
-            </div>
+            </a>
 
             <div class="project-body">
+
+                <span class="tag"
+                      style="display:inline-block; margin-bottom:12px;">
+
+                    ${client.category}
+
+                </span>
 
                 <h3>${client.name}</h3>
 
                 <p>${client.description}</p>
 
                 <div class="tags">
-                    <span>Web Development</span>
+
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
                     <span>Responsive Design</span>
+
                 </div>
 
                 <a href="${client.url}"
@@ -3237,10 +3265,7 @@ document.getElementById("clientsGrid").innerHTML =
 
         </article>
 
-    `).join("");
-
-
-// SKILLS
+    `).join("");// SKILLS
 // TECHNICAL SKILLS
 
 const skills = [
